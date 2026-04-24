@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMetrics BI | Car Rental Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header & Filters -->
+        <header class="header">
+            <div class="brand">
+                <div class="logo-icon">A</div>
+                <div class="brand-name">AutoMetrics <span style="font-weight:300;color:#94a3b8"> Heka & Timothy</span></div>
+            </div>
+            <div class="filters">
+                <div class="filter-item">
+                    <label>Wilayah</label>
+                    <select id="filter-city" class="filter-select">
+                        <option value="all">Semua Kota</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Periode</label>
+                    <select id="filter-month" class="filter-select">
+                        <option value="all">Semua Bulan</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Unit Mobil</label>
+                    <select id="filter-type" class="filter-select">
+                        <option value="all">Semua Jenis</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left: KPI Panel -->
+            <section class="kpi-panel">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Biaya Rental</div>
+                    <div id="kpi-total-cost" class="kpi-value">Rp 0</div>
+                    <div class="kpi-trend">↑ 12% vs Bulan Lalu</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Jumlah Jenis Mobil</div>
+                    <div id="kpi-car-types" class="kpi-value">0 Model</div>
+                    <div class="kpi-trend" style="color:#94a3b8">Data Terverifikasi</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Jangkauan Operasional</div>
+                    <div id="kpi-cities" class="kpi-value">0 Kota</div>
+                    <div class="kpi-trend">Layanan Aktif</div>
+                </div>
+            </section>
+
+            <!-- Right: Charts Panel -->
+            <section class="charts-panel">
+                <!-- Bar Chart -->
+                <div class="chart-card">
+                    <div class="chart-title">
+                        Durasi Sewa per Jenis Mobil 
+                        <span>(Dalam Hari)</span>
+                    </div>
+                    <div style="position: relative; height: 300px; width: 100%;">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Table -->
+                <div class="chart-card">
+                    <div class="chart-title">
+                        Performa Rental Teratas 
+                        <span>Data Transaksi Terakhir</span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="table-container">
+                            <thead>
+                                <tr>
+                                    <th>Model Mobil</th>
+                                    <th>Kategori</th>
+                                    <th>Kotar</th>
+                                    <th>Durasi</th>
+                                    <th>Biaya</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Data populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer-info">
+            <span>📁 index.html</span>
+            <span>📁 styles.css</span>
+            <span>📁 app.js</span>
+            <span>📁 data.js</span>
+            <span style="margin-left:20px; color:#475569;">&bull; Load via Script Tag (No CORS Issue)</span>
+        </footer>
+    </div>
+
+    <!-- Data & Application Logic -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
